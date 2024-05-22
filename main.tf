@@ -35,6 +35,7 @@ data "aws_acm_certificate" "asg" {
   count       = length(var.acm_certificate_domain) > 0 ? 1 - var.create_certificate : 0
   domain      = var.acm_certificate_domain
   most_recent = true
+  key_types = ["EC_prime256v1", "RSA_2048"]
 }
 
 data "aws_elb_service_account" "main" {}
