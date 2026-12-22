@@ -295,7 +295,7 @@ resource "aws_alb_listener" "https_listener" {
   port              = 443
   protocol          = "HTTPS"
   ssl_policy        = var.alb_ssl_policy
-  certificate_arn   = length(var.iam_server_ssl_cert) > 0 ? data.aws_iam_server_certificate.asg[count.index].arn : data.aws_acm_certificate.asg[count.index].arn
+  certificate_arn   = var.alb_certificate_arn != "" ? var.alb_certificate_arn : length(var.iam_server_ssl_cert) > 0 ? data.aws_iam_server_certificate.asg[count.index].arn : data.aws_acm_certificate.asg[count.index].arn
   depends_on        = [aws_alb.asg]
 
   default_action {

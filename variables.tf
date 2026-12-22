@@ -58,6 +58,13 @@ variable "route53_zone_names" {
 variable "service_domains" {
   type = list(string)
 }
+
+variable "alb_certificate_arn" {
+  type        = string
+  default     = ""
+  description = "ARN of the certificate for the HTTPS listener. When set, the listener uses it instead of the certificate from iam_server_ssl_cert or acm_certificate_domain."
+}
+
 variable "iam_server_ssl_cert" {
   type        = string
   default     = ""
